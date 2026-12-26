@@ -1,12 +1,22 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#f7f7f5">
+    <meta name="description" content="Портфолио Nikita Photography. Фотографии фестивалей и мероприятий.">
+
     <title>Портфолио | Nikita Photography</title>
 
     <style>
         :root {
+            --background: #f7f7f5;
+            --surface: #ffffff;
+            --text: #252525;
+            --muted: #858585;
+            --border: #e9e9e6;
             --accent: #0088cc;
         }
 
@@ -14,81 +24,124 @@
             box-sizing: border-box;
         }
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            margin: 0;
-            padding: 40px 20px;
-            background: #000;
-            color: #fff;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+        html {
+            scroll-behavior: smooth;
         }
 
-        .header {
+        body {
+            margin: 0;
+            padding: 55px 30px 80px;
+            background: var(--background);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont,
+                "Segoe UI", Roboto, sans-serif;
+            min-height: 100vh;
+        }
+
+        /* Основной контейнер */
+
+        .container {
             width: 100%;
-            max-width: 1100px;
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+
+        /* Верхняя панель */
+
+        .header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 40px;
+            margin-bottom: 65px;
         }
 
         .back-btn {
-            background: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            color: #fff;
-            padding: 10px 20px;
-            border-radius: 50px;
-            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 19px;
+
+            color: var(--text);
             text-decoration: none;
             font-size: 14px;
+
+            border: 1px solid #deded9;
+            border-radius: 50px;
+
             transition: 0.3s;
         }
 
         .back-btn:hover {
-            border-color: #fff;
-            background: rgba(255, 255, 255, 0.1);
+            background: #ffffff;
+            border-color: #bdbdb7;
+            transform: translateX(-3px);
+        }
+
+        .brand {
+            font-size: 12px;
+            letter-spacing: 3px;
+            font-weight: 500;
+            color: var(--muted);
+        }
+
+        /* Заголовок */
+
+        .intro {
+            margin-bottom: 45px;
+        }
+
+        .intro-label {
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: var(--muted);
+            text-transform: uppercase;
+            margin-bottom: 15px;
         }
 
         h1 {
+            font-size: clamp(35px, 5vw, 55px);
             font-weight: 300;
-            letter-spacing: 3px;
-            margin: 0;
-            text-transform: uppercase;
-            font-size: 1.8rem;
+            letter-spacing: -2px;
+            margin: 0 0 15px;
         }
 
-        /* Сетка карточек */
+        .intro-description {
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.7;
+            max-width: 550px;
+            margin: 0;
+        }
+
+        /* Сетка портфолио */
+
         .portfolio-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 25px;
-            width: 100%;
-            max-width: 1100px;
+            gap: 28px;
         }
 
         .portfolio-card {
             position: relative;
             display: block;
-            border-radius: 16px;
             overflow: hidden;
-            aspect-ratio: 16 / 9;
+
+            aspect-ratio: 16 / 10;
+
+            background: #eaeae6;
+            border-radius: 5px;
+
             text-decoration: none;
-            color: #fff;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+
             transition:
                 transform 0.4s ease,
-                border-color 0.4s ease,
                 box-shadow 0.4s ease;
         }
 
         .portfolio-card:hover {
-            transform: translateY(-8px);
-            border-color: var(--accent);
-            box-shadow: 0 15px 35px rgba(0, 136, 204, 0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.10);
         }
 
         .portfolio-card img {
@@ -96,61 +149,134 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+
             transition:
-                transform 0.5s ease,
-                filter 0.5s ease;
+                transform 0.7s ease,
+                filter 0.7s ease;
         }
 
         .portfolio-card:hover img {
-            transform: scale(1.05);
-            filter: brightness(0.8);
+            transform: scale(1.045);
+            filter: brightness(0.88);
         }
 
-        /* Затемнение и текст поверх изображения */
+        /* Подписи на фотографиях */
+
         .card-overlay {
             position: absolute;
             inset: 0;
-            background: linear-gradient(
-                to top,
-                rgba(0, 0, 0, 0.85) 0%,
-                rgba(0, 0, 0, 0.2) 60%,
-                rgba(0, 0, 0, 0) 100%
-            );
+
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
-            padding: 25px;
+
+            padding: 27px;
+
+            background: linear-gradient(
+                to top,
+                rgba(0,0,0,0.72) 0%,
+                rgba(0,0,0,0.18) 45%,
+                transparent 100%
+            );
         }
 
         .card-title {
-            font-size: 1.4rem;
+            font-size: 23px;
             font-weight: 400;
-            margin: 0 0 8px 0;
-            letter-spacing: 1px;
+            letter-spacing: 0.3px;
+            margin: 0 0 9px;
         }
 
         .card-subtitle {
-            font-size: 0.9rem;
-            color: rgba(255, 255, 255, 0.7);
+            font-size: 12px;
+            color: rgba(255,255,255,0.8);
             margin: 0;
+            letter-spacing: 0.5px;
         }
 
-        /* Адаптация под мобильные устройства */
+        .card-arrow {
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .portfolio-card:hover .card-arrow {
+            transform: translateX(5px);
+        }
+
+        /* Нижняя часть */
+
+        .footer {
+            margin-top: 75px;
+            padding-top: 25px;
+            border-top: 1px solid var(--border);
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* Telegram */
+
+        .telegram-float {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+
+            width: 54px;
+            height: 54px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: var(--accent);
+            border-radius: 50%;
+
+            box-shadow: 0 5px 20px rgba(0,136,204,0.22);
+
+            transition: 0.3s;
+            z-index: 100;
+        }
+
+        .telegram-float:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,136,204,0.3);
+        }
+
+        .telegram-float svg {
+            width: 25px;
+            height: 25px;
+            fill: white;
+        }
+
+        /* Мобильная версия */
+
         @media (max-width: 768px) {
+
             body {
-                padding: 25px 15px;
+                padding: 30px 18px 85px;
+            }
+
+            .header {
+                margin-bottom: 50px;
+            }
+
+            .brand {
+                font-size: 10px;
+                letter-spacing: 1.5px;
+            }
+
+            .intro {
+                margin-bottom: 30px;
             }
 
             .portfolio-grid {
                 grid-template-columns: 1fr;
                 gap: 20px;
-            }
-
-            .header {
-                flex-direction: column-reverse;
-                gap: 20px;
-                text-align: center;
-                margin-bottom: 30px;
             }
 
             .portfolio-card {
@@ -162,136 +288,302 @@
             }
 
             .card-title {
-                font-size: 1.3rem;
+                font-size: 21px;
+            }
+
+            .footer {
+                margin-top: 50px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .telegram-float {
+                width: 50px;
+                height: 50px;
+                right: 18px;
+                bottom: 18px;
             }
         }
 
-        /* Уменьшение анимаций, если пользователь их отключил */
         @media (prefers-reduced-motion: reduce) {
-            .portfolio-card,
-            .portfolio-card img,
-            .back-btn {
-                transition: none;
-            }
-
-            .portfolio-card:hover {
-                transform: none;
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition: none !important;
             }
         }
+
     </style>
 </head>
 
 <body>
 
-    <div class="header">
-        <a href="/" class="back-btn">← На главную</a>
+<div class="container">
+
+    <!-- Шапка -->
+
+    <header class="header">
+
+        <a href="/" class="back-btn">
+            ← На главную
+        </a>
+
+        <div class="brand">
+            NIKITA PHOTOGRAPHY
+        </div>
+
+    </header>
+
+
+    <!-- Заголовок -->
+
+    <section class="intro">
+
+        <div class="intro-label">
+            Избранные работы</div>
+
         <h1>Портфолио</h1>
-    </div>
 
-    <div class="portfolio-grid">
-<!-- Карточка 6: Новый проект -->
+        <p class="intro-description">
+            Избранные фотографии с мероприятий.&nbsp;</p>
 
-<a
+    </section>
 
-    href="https://nikitaphotography.wfolio.pro/disk/22-11-2026-brawlkoin-fest-c8vx71"
 
-    class="portfolio-card"
+    <!-- Карточки проектов -->
 
-    target="_blank"
+    <main class="portfolio-grid">
 
-    rel="noopener noreferrer"
+        <!-- BrawlKoin Fest -->
 
->
+        <a
+            href="https://nikitaphotography.wfolio.pro/disk/22-11-2026-brawlkoin-fest-c8vx71"
+            class="portfolio-card"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
 
-    <img src="img6.jpg" alt="Название проекта">
+            <img
+                src="img6.jpg"
+                alt="BrawlKoin Fest"
+                loading="eager"
+            >
 
-    <div class="card-overlay">
+            <div class="card-overlay">
 
-        <h2 class="card-title">BrawlKoin Fest</h2>
+                <h2 class="card-title">
+                    BrawlKoin Fest
+                </h2>
 
-        <p class="card-subtitle">Перейти к просмотру →</p>
+                <p class="card-subtitle">
+                    Перейти к просмотру
+                    <span class="card-arrow">→</span>
+                </p>
 
-    </div>
+            </div>
 
-</a>
+        </a>
 
-        <!-- Карточка 1: НОВЫЙ ПРОЕКТ -->
+
+        <!-- Hanami Fest -->
+
         <a
             href="https://nikitaphotography.wfolio.pro/disk/25-10-2026-hanami-fest-bcm84w"
             class="portfolio-card"
             target="_blank"
             rel="noopener noreferrer"
         >
-            <img src="img5.jpg" alt="HanamiFest">
+
+            <img
+                src="img5.jpg"
+                alt="Hanami Fest"
+                loading="lazy"
+            >
 
             <div class="card-overlay">
-                <h2 class="card-title">Hanami Fest </h2>
-                <p class="card-subtitle">Перейти к просмотру →</p>
+
+                <h2 class="card-title">
+                    Hanami Fest
+                </h2>
+
+                <p class="card-subtitle">
+                    Перейти к просмотру
+                    <span class="card-arrow">→</span>
+                </p>
+
             </div>
+
         </a>
 
-        <!-- Карточка 2: AuroraFest -->
+
+        <!-- AuroraFest -->
+
         <a
             href="https://nikitaphotography.wfolio.pro/disk/03-10-2026-aurorafest-31gs0s"
+            class="portfolio-card"
             target="_blank"
             rel="noopener noreferrer"
-            class="portfolio-card"
         >
-            <img src="img1.jpg" alt="AuroraFest">
+
+            <img
+                src="img1.jpg"
+                alt="AuroraFest"
+                loading="lazy"
+            >
 
             <div class="card-overlay">
-                <h2 class="card-title">AuroraFest</h2>
-                <p class="card-subtitle">Перейти к просмотру →</p>
+
+                <h2 class="card-title">
+                    AuroraFest
+                </h2>
+
+                <p class="card-subtitle">
+                    Перейти к просмотру
+                    <span class="card-arrow">→</span>
+                </p>
+
             </div>
+
         </a>
 
-        <!-- Карточка 3: ФуррБург Фест 5.0 -->
+
+        <!-- ФуррБург Фест -->
+
         <a
             href="https://nikitaphotography.wfolio.pro/disk/03-05-2026-furrburgfest-5-0-9k784r"
+            class="portfolio-card"
             target="_blank"
             rel="noopener noreferrer"
-            class="portfolio-card"
         >
-            <img src="img2.jpg" alt="ФуррБург Фест 5.0">
+
+            <img
+                src="img2.jpg"
+                alt="ФуррБург Фест 5.0"
+                loading="lazy"
+            >
 
             <div class="card-overlay">
-                <h2 class="card-title">ФуррБург Фест 5.0</h2>
-                <p class="card-subtitle">Перейти к просмотру →</p>
+
+                <h2 class="card-title">
+                    ФуррБург Фест 5.0
+                </h2>
+
+                <p class="card-subtitle">
+                    Перейти к просмотру
+                    <span class="card-arrow">→</span>
+                </p>
+
             </div>
+
         </a>
 
-        <!-- Карточка 4: CorpParty -->
+
+        <!-- CorpParty -->
+
         <a
             href="https://nikitaphotography.wfolio.pro/disk/08-11-2025-corpparty-x6m77b"
+            class="portfolio-card"
             target="_blank"
             rel="noopener noreferrer"
-            class="portfolio-card"
         >
-            <img src="img3.jpg" alt="CorpParty">
+
+            <img
+                src="img3.jpg"
+                alt="CorpParty"
+                loading="lazy"
+            >
 
             <div class="card-overlay">
-                <h2 class="card-title">CorpParty</h2>
-                <p class="card-subtitle">Перейти к просмотру →</p>
+
+                <h2 class="card-title">
+                    CorpParty
+                </h2>
+
+                <p class="card-subtitle">
+                    Перейти к просмотру
+                    <span class="card-arrow">→</span>
+                </p>
+
             </div>
+
         </a>
 
-        <!-- Карточка 5: LOFFEST -->
+
+        <!-- LOFFEST -->
+
         <a
             href="https://nikitaphotography.wfolio.pro/disk/04-01-2026-loffest-qs3843"
+            class="portfolio-card"
             target="_blank"
             rel="noopener noreferrer"
-            class="portfolio-card"
         >
-            <img src="img4.jpg" alt="LOFFEST">
+
+            <img
+                src="img4.jpg"
+                alt="LOFFEST"
+                loading="lazy"
+            >
 
             <div class="card-overlay">
-                <h2 class="card-title">LOFFEST</h2>
-                <p class="card-subtitle">Перейти к просмотру →</p>
+
+                <h2 class="card-title">
+                    LOFFEST
+                </h2>
+
+                <p class="card-subtitle">
+                    Перейти к просмотру
+                    <span class="card-arrow">→</span>
+                </p>
+
             </div>
+
         </a>
 
+    </main>
 
-    </div>
+
+    <!-- Подвал -->
+
+    <footer class="footer">
+
+        <span>Nikita Photography</span>
+
+        <span>ПЕРСОНАЛЬНОЕ ПОРТФОЛИО NIKITA PHOTOGRAPHY</span>
+
+    </footer>
+
+</div>
+
+
+<!-- Telegram -->
+
+<a
+    href="https://t.me/nikitaphotography"
+    class="telegram-float"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Telegram"
+    title="Telegram"
+>
+
+    <svg viewBox="0 0 24 24">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10
+        10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15
+        1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68
+        1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94
+        -2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15
+        2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06
+        -.05-.14-.03-.21-.02-.09.02-1.49.95-4.22
+        2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2
+        -1.55-.37-.63-.2-1.12-.31-1.08-.66.02
+        -.18.27-.36.74-.55 2.92-1.27 4.86-2.11
+        5.83-2.51 2.78-1.16 3.35-1.36 3.73
+        -1.36.08 0 .27.02.39.12.1.08.13.19.14.27
+        -.01.06.01.24 0 .38z"/>
+    </svg>
+
+</a>
 
 </body>
 </html>
