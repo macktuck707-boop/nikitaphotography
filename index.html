@@ -425,7 +425,7 @@
         <button class="back-btn" type="button" data-back>← На главную</button>
         <span class="inner-kicker">Nikita Photography</span>
       </div>
-      <p class="inner-kicker" id="galleryKicker">пейзажи</p>
+      <p class="inner-kicker" id="galleryKicker"></p>
       <h2 class="inner-title" id="galleryTitle">Пейзажи</h2>
       <p class="inner-description" id="galleryDescription"><br></p>
       <div class="gallery-grid" id="galleryGrid"></div>
@@ -464,9 +464,9 @@
       Обложки категорий и главной используют первые файлы соответствующих серий.
     */
     const galleryConfig = {
-      landscape: { title: 'Пейзажи', prefix: 'l', count: 31, description: 'Пейзажи, места и детали окружающего мира.' },
-      animals:   { title: 'Животные', prefix: 'a', count: 14, description: 'Встречи с животными и моменты из живой природы.' },
-      fest:      { title: 'Фестивали', prefix: 'f', count: 41, description: 'Люди, события и атмосфера фестивалей.' }
+      landscape: { title: 'Пейзажи', prefix: 'l', count: 31, description: '' },
+      animals:   { title: 'Животные', prefix: 'a', count: 14, description: '.' },
+      fest:      { title: 'Фестивали', prefix: 'f', count: 41, description: '' }
     };
 
     // Обложки берутся из уже существующей папки photos.
