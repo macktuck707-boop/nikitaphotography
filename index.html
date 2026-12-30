@@ -51,11 +51,18 @@
       padding: 92px var(--page-pad) 64px;
     }
     .hero-visual { min-width: 0; position: relative; }
-    .hero-frame {
-      position: relative; width: 100%; aspect-ratio: 1.13 / 1;
-      max-height: min(70svh, 720px); overflow: hidden; background: #e6e5df;
-      border-radius: 3px;
-    }
+  .hero-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.13 / 1;
+  max-height: min(70svh, 720px);
+  overflow: hidden;
+  background: #e6e5df;
+  border-radius: 3px;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
     .hero-slide {
       position: absolute; inset: 0; width: 100%; height: 100%;
       object-fit: cover; opacity: 0; transform: scale(1.025);
@@ -104,12 +111,41 @@
       padding-bottom: 7px; transition: gap .25s var(--ease), opacity .25s;
     }
     .text-link:hover { gap: 15px; opacity: .65; }
-    .scroll-hint {
-      position: absolute; left: var(--page-pad); bottom: 25px; display: flex;
-      align-items: center; gap: 12px; color: var(--muted); font-size: 10px;
-      letter-spacing: .16em; text-transform: uppercase;
-    }
-    .scroll-hint::before { content: ""; width: 35px; height: 1px; background: #a7a8a1; }
+    .scroll-arrow {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  transition: transform .25s var(--ease), color .25s, border-color .25s;
+  animation: arrowFloat 2s ease-in-out infinite;
+}
+
+.scroll-arrow:hover {
+  color: var(--ink);
+  border-color: rgba(32,33,31,.35);
+  transform: translate(-50%, 4px);
+}
+
+.scroll-arrow svg {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.6;
+}
+
+@keyframes arrowFloat {
+  0%, 100% { margin-bottom: 0; }
+  50% { margin-bottom: -5px; }
+}
     .categories-section {
       min-height: 100svh; padding: 100px var(--page-pad) 70px;
       display: flex; flex-direction: column; justify-content: center;
@@ -282,7 +318,7 @@
       .hero-description { margin-top: 12px; font-size: 13px; line-height: 1.65; }
       .hero-meta { margin-top: 17px; padding-top: 13px; gap: 8px 15px; }
       .text-link { margin-top: 17px; }
-      .scroll-hint { bottom: 20px; }
+      .scroll-hint { bottom: 17px; }
       .categories-section { padding-top: 78px; padding-bottom: 55px; }
       .section-heading { display: block; margin-bottom: 22px; }
       .section-heading p { text-align: left; margin-top: 10px; }
@@ -312,21 +348,23 @@
   <main class="site-shell" id="siteShell">
     <section class="snap-section home-section" id="home">
       <div class="topline">
-        <a class="brand" href="/" aria-label="Nikita Photography — главная">NIKITA PHOTOGRAPHY</a><br><span class="top-note">Personal site</span>
+        <a class="brand" href="/" aria-label="Nikita Photography — главная">NIKITA PHOTOGRAPHY</a><br>
       </div>
 
       <div class="hero-visual">
         <div class="hero-frame" aria-label="Избранные фотографии">
-          <img class="hero-slide active" src="photos/1l.jpg" alt="Пейзажная фотография">
-          <img class="hero-slide" src="photos/8a.jpg" alt="Фотография животного">
-          <img class="hero-slide" src="photos/1f.jpg" alt="Фотография с фестиваля">
-          <img class="hero-slide" src="photos/33f.jpg" alt="Фотография с фестиваля">
+          <img class="hero-slide active" src="me.jpg" alt="Моя фотография">
+<img class="hero-slide" src="photos/1l.jpg" alt="Пейзажная фотография">
+<img class="hero-slide" src="photos/8a.jpg" alt="Фотография животного">
+<img class="hero-slide" src="photos/1f.jpg" alt="Фотография с фестиваля">
+<img class="hero-slide" src="photos/33f.jpg" alt="Фотография с фестиваля">
           <div class="hero-counter" id="heroCounter">01 / 04</div>
           <div class="hero-controls" id="heroDots" aria-label="Выбрать фотографию">
             <button class="hero-dot active" aria-label="Фотография 1" data-slide="0"></button>
-            <button class="hero-dot" aria-label="Фотография 2" data-slide="1"></button>
-            <button class="hero-dot" aria-label="Фотография 3" data-slide="2"></button>
-            <button class="hero-dot" aria-label="Фотография 4" data-slide="3"></button>
+<button class="hero-dot" aria-label="Фотография 2" data-slide="1"></button>
+<button class="hero-dot" aria-label="Фотография 3" data-slide="2"></button>
+<button class="hero-dot" aria-label="Фотография 4" data-slide="3"></button>
+<button class="hero-dot" aria-label="Фотография 5" data-slide="4"></button>
           </div>
         </div>
       </div>
@@ -341,36 +379,40 @@
         </div>
         <a class="text-link" href="#categories">Перейти к фотографиям <span aria-hidden="true">→</span></a>
       </div>
-      <div class="scroll-hint">Листайте вниз</div>
+   <a class="scroll-arrow" href="#categories" aria-label="Перейти к фотографиям">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 4v15M6 13l6 6 6-6"/>
+  </svg>
+</a>
     </section>
 
     <section class="snap-section categories-section" id="categories">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">ОСНОВНЫЕ НАПРАВЛЕНИЯ</p>
           <h2>Фотографии</h2>
+          <p class="eyebrow">ОСНОВНЫЕ НАПРАВЛЕНИЯ</p>
         </div>
       </div>
       <div class="category-grid">
         <a class="category-card" href="#gallery/landscape" data-open-gallery="landscape">
           <img src="photos/1l.jpg" alt="" loading="lazy">
           <span class="category-arrow">↗</span>
-          <span class="category-info"><span class="category-index">01 / КОЛЛЕКЦИЯ</span><span class="category-title">Пейзажи</span></span>
+          <span class="category-info"><span class="category-title">Пейзажи</span></span>
         </a>
         <a class="category-card" href="#gallery/animals" data-open-gallery="animals">
           <img src="photos/8a.jpg" alt="" loading="lazy">
           <span class="category-arrow">↗</span>
-          <span class="category-info"><span class="category-index">02 / КОЛЛЕКЦИЯ</span><span class="category-title">Животные</span></span>
+          <span class="category-info"><span class="category-title">Животные</span></span>
         </a>
         <a class="category-card" href="#gallery/fest" data-open-gallery="fest">
           <img src="photos/1f.jpg" alt="" loading="lazy">
           <span class="category-arrow">↗</span>
-          <span class="category-info"><span class="category-index">03 / КОЛЛЕКЦИЯ</span><span class="category-title">Фестивали</span></span>
+          <span class="category-info"><span class="category-title">Фестивали</span></span>
         </a>
         <a class="category-card" href="/portfolio/">
           <img src="photos/33f.jpg" alt="" loading="lazy">
           <span class="category-arrow">↗</span>
-          <span class="category-info"><span class="category-index">04 / ИЗБРАННЫЕ РАБОТЫ</span><span class="category-title">Портфолио</span></span>
+          <span class="category-info"><span class="category-index">ИЗБРАННЫЕ РАБОТЫ</span><span class="category-title">Портфолио</span></span>
         </a>
       </div>
       <div class="footer-line">
@@ -383,9 +425,9 @@
         <button class="back-btn" type="button" data-back>← На главную</button>
         <span class="inner-kicker">Nikita Photography</span>
       </div>
-      <p class="inner-kicker" id="galleryKicker"><br></p>
+      <p class="inner-kicker" id="galleryKicker">пейзажи</p>
       <h2 class="inner-title" id="galleryTitle">Пейзажи</h2>
-      <p class="inner-description" id="galleryDescription">Фотографии из личного архива.</p>
+      <p class="inner-description" id="galleryDescription"><br></p>
       <div class="gallery-grid" id="galleryGrid"></div>
     </section>
 
@@ -467,7 +509,6 @@
       categories.style.display = 'none';
       portfolioPage.classList.remove('active');
       galleryPage.classList.add('active');
-      document.getElementById('galleryKicker').textContent = 'Collection / ' + config.prefix.toUpperCase();
       document.getElementById('galleryTitle').textContent = config.title;
       document.getElementById('galleryDescription').textContent = config.description;
       galleryGrid.innerHTML = '';
@@ -501,15 +542,11 @@
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
-    function goHome() {
-      closeLightbox();
-      galleryPage.classList.remove('active');
-      portfolioPage.classList.remove('active');
-      home.style.display = '';
-      categories.style.display = '';
-      history.replaceState({ page: 'home' }, '', location.pathname);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+ function goHome() {
+  closeLightbox();
+  scrollHome('categories');
+  history.replaceState({ page: 'home' }, '', location.pathname);
+}
 
     function buildPortfolio() {
       const grid = document.getElementById('portfolioGrid');
