@@ -655,10 +655,36 @@
       }
     }
     heroDots.forEach(dot => dot.addEventListener('click', () => {
-      setHeroSlide(Number(dot.dataset.slide));
-      restartCarousel();
-    }));
-    restartCarousel();
+  setHeroSlide(Number(dot.dataset.slide));
+  restartCarousel();
+}));
+
+// Перелистывание карусели свайпом
+const heroFrame = document.querySelector('.hero-frame');
+let swipeStartX = 0;
+let swipeStartY = 0;
+
+heroFrame.addEventListener('touchstart', event => {
+  swipeStartX = event.changedTouches[0].clientX;
+  swipeStartY = event.changedTouches[0].clientY;
+}, { passive: true });
+
+heroFrame.addEventListener('touchend', event => {
+  const deltaX = event.changedTouches[0].clientX - swipeStartX;
+  const deltaY = event.changedTouches[0].clientY - swipeStartY;
+
+  if (Math.abs(deltaX) < 45 || Math.abs(deltaX) < Math.abs(deltaY)) return;
+
+  if (deltaX < 0) {
+    setHeroSlide((currentSlide + 1) % heroSlides.length);
+  } else {
+    setHeroSlide((currentSlide - 1 + heroSlides.length) % heroSlides.length);
+  }
+
+  restartCarousel();
+}, { passive: true });
+
+restartCarousel();
 
     buildPortfolio();
 
